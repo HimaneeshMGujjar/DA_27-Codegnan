@@ -1,0 +1,1268 @@
+create table employees(emp_id int primary key auto_increment,emp_name varchar(50) not null,
+department varchar(50) not null,salary decimal(10,2) not null,experience int not null,
+status int not null);
+
+
+insert into employees(emp_name, department, salary, experience, status) values
+('Ravi',   'IT',        60000, 4, 1),
+('Anil',   'HR',        45000, 3, 2),
+('Priya',  'Finance',   70000, 6, 4),
+('Sneha',  'IT',        85000, 7, 3),
+('Kiran',  'Sales',     35000, 2, 1),
+('Arjun',  'IT',        55000, 5, 5),
+('Divya',  'HR',        40000, 4, 2),
+('Rahul',  'Finance',   65000, 8, 6),
+('Meena',  'Sales',     30000, 1, 1),
+('Suresh', 'IT',        95000, 10, 7),
+('Pooja',  'Marketing', 50000, 3, 2),
+('Vijay',  'Finance',   48000, 4, 4),
+('Neha',   'IT',        72000, 6, 3),
+('Amit',   'Sales',     42000, 5, 1),
+('Swathi', 'Marketing', 58000, 7, 5);
+
+
+create table products(product_id int primary key auto_increment,product_name varchar(50) not null,
+price decimal(10,2) not null,quantity int not null);
+
+
+
+insert into products(product_name, price, quantity) values
+('Laptop',       55000, 10),
+('Mouse',         800, 25),
+('Keyboard',     1500, 15),
+('Monitor',     12000, 8),
+('Headphones',   2500, 20),
+('Webcam',        3500, 12),
+('Printer',      15000, 5),
+('SSD',           6000, 18),
+('RAM',           4000, 30),
+('USB Cable',      500, 40),
+('Router',        3000, 10),
+('Speaker',       4500, 7);
+-------------------------------------------------------------------------------------------------
+Write a query to increase the salary of all employees by 10% using an UPDATE statement.
+
+update employees set (salary*10/100)+salary;
+
+mysql> update employees set salary = (salary *10/100)+salary;
+Query OK, 15 rows affected (0.01 sec)
+Rows matched: 15  Changed: 15  Warnings: 0
+
+mysql> select * from employees;
++--------+----------+------------+-----------+------------+--------+
+| emp_id | emp_name | department | salary    | experience | status |
++--------+----------+------------+-----------+------------+--------+
+|      1 | Ravi     | IT         |  66000.00 |          4 |      1 |
+|      2 | Anil     | HR         |  49500.00 |          3 |      2 |
+|      3 | Priya    | Finance    |  77000.00 |          6 |      4 |
+|      4 | Sneha    | IT         |  93500.00 |          7 |      3 |
+|      5 | Kiran    | Sales      |  38500.00 |          2 |      1 |
+|      6 | Arjun    | IT         |  60500.00 |          5 |      5 |
+|      7 | Divya    | HR         |  44000.00 |          4 |      2 |
+|      8 | Rahul    | Finance    |  71500.00 |          8 |      6 |
+|      9 | Meena    | Sales      |  33000.00 |          1 |      1 |
+|     10 | Suresh   | IT         | 104500.00 |         10 |      7 |
+|     11 | Pooja    | Marketing  |  55000.00 |          3 |      2 |
+|     12 | Vijay    | Finance    |  52800.00 |          4 |      4 |
+|     13 | Neha     | IT         |  79200.00 |          6 |      3 |
+|     14 | Amit     | Sales      |  46200.00 |          5 |      1 |
+|     15 | Swathi   | Marketing  |  63800.00 |          7 |      5 |
++--------+----------+------------+-----------+------------+--------+
+15 rows in set (0.00 sec)
+-------------------------------------------------------------------------------------------------
+
+12. Write a query to increase the salary by 15% only for employees belonging to the IT department.
+
+update employees set salary=(salary*15/100)+salary where department='it';
+
+mysql> update employees set salary=(salary*15/100)+salary where department='it';
+Query OK, 5 rows affected (0.01 sec)
+Rows matched: 5  Changed: 5  Warnings: 0
+
+mysql> select * from employees;
++--------+----------+------------+-----------+------------+--------+
+| emp_id | emp_name | department | salary    | experience | status |
++--------+----------+------------+-----------+------------+--------+
+|      1 | Ravi     | IT         |  75900.00 |          4 |      1 |
+|      2 | Anil     | HR         |  49500.00 |          3 |      2 |
+|      3 | Priya    | Finance    |  77000.00 |          6 |      4 |
+|      4 | Sneha    | IT         | 107525.00 |          7 |      3 |
+|      5 | Kiran    | Sales      |  38500.00 |          2 |      1 |
+|      6 | Arjun    | IT         |  69575.00 |          5 |      5 |
+|      7 | Divya    | HR         |  44000.00 |          4 |      2 |
+|      8 | Rahul    | Finance    |  71500.00 |          8 |      6 |
+|      9 | Meena    | Sales      |  33000.00 |          1 |      1 |
+|     10 | Suresh   | IT         | 120175.00 |         10 |      7 |
+|     11 | Pooja    | Marketing  |  55000.00 |          3 |      2 |
+|     12 | Vijay    | Finance    |  52800.00 |          4 |      4 |
+|     13 | Neha     | IT         |  91080.00 |          6 |      3 |
+|     14 | Amit     | Sales      |  46200.00 |          5 |      1 |
+|     15 | Swathi   | Marketing  |  63800.00 |          7 |      5 |
++--------+----------+------------+-----------+------------+--------+
+15 rows in set (0.00 sec)
+
+13. Write a query to decrease the price of all products by 5% using a computed UPDATE.
+
+update products set price= -(price*5/100)+price;
+
+ update products set price= (-price*5/100)+price;
+Query OK, 12 rows affected (0.01 sec)
+Rows matched: 12  Changed: 12  Warnings: 0
+
+mysql> select * from products;
++------------+--------------+----------+----------+
+| product_id | product_name | price    | quantity |
++------------+--------------+----------+----------+
+|          1 | Laptop       | 52250.00 |       10 |
+|          2 | Mouse        |   760.00 |       25 |
+|          3 | Keyboard     |  1425.00 |       15 |
+|          4 | Monitor      | 11400.00 |        8 |
+|          5 | Headphones   |  2375.00 |       20 |
+|          6 | Webcam       |  3325.00 |       12 |
+|          7 | Printer      | 14250.00 |        5 |
+|          8 | SSD          |  5700.00 |       18 |
+|          9 | RAM          |  3800.00 |       30 |
+|         10 | USB Cable    |   475.00 |       40 |
+|         11 | Router       |  2850.00 |       10 |
+|         12 | Speaker      |  4275.00 |        7 |
++------------+--------------+----------+----------+
+12 rows in set (0.00 sec)
+----------------------------------------------------------------------
+14. Write a query to update the product quantity by adding 10 to the existing quantity for products whose current quantity is less than 20.
+
+update products set quantity=quantity+20 where quantity<20;
+
+update products set quantity=quantity+20 where quantity<20;
+Query OK, 8 rows affected (0.01 sec)
+Rows matched: 8  Changed: 8  Warnings: 0
+
+mysql> select * from products;
++------------+--------------+----------+----------+
+| product_id | product_name | price    | quantity |
++------------+--------------+----------+----------+
+|          1 | Laptop       | 52250.00 |       30 |
+|          2 | Mouse        |   760.00 |       25 |
+|          3 | Keyboard     |  1425.00 |       35 |
+|          4 | Monitor      | 11400.00 |       28 |
+|          5 | Headphones   |  2375.00 |       20 |
+|          6 | Webcam       |  3325.00 |       32 |
+|          7 | Printer      | 14250.00 |       25 |
+|          8 | SSD          |  5700.00 |       38 |
+|          9 | RAM          |  3800.00 |       30 |
+|         10 | USB Cable    |   475.00 |       40 |
+|         11 | Router       |  2850.00 |       30 |
+|         12 | Speaker      |  4275.00 |       27 |
++------------+--------------+----------+----------+
+12 rows in set (0.00 sec)
+
+----------------------------------------------------------------------------
+
+15. Create the employees table with emp_id configured as an AUTO_INCREMENT primary key.
+
+create table employee (e_id primary ket auto increment);
+
+desc employee;
++-------+------+------+-----+---------+----------------+
+| Field | Type | Null | Key | Default | Extra          |
++-------+------+------+-----+---------+----------------+
+| e_id  | int  | NO   | PRI | NULL    | auto_increment |
++-------+------+------+-----+---------+----------------+
+1 row in set (0.02 sec)
+
+----------------------------------------------------------------------------------
+
+16. Write an INSERT statement to add a new employee without explicitly providing the AUTO_INCREMENT employee ID.
+
+insert into employees column(emp_name,department,salary,experience,status) value('Suraj','IT',100,000,5,1)
+
+insert into employees (emp_name,department,salary,experience,status) value ('Suraj','IT',100000,5,1);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> select * from employees;;
++--------+----------+------------+-----------+------------+--------+
+| emp_id | emp_name | department | salary    | experience | status |
++--------+----------+------------+-----------+------------+--------+
+|      1 | Ravi     | IT         |  75900.00 |          4 |      1 |
+|      2 | Anil     | HR         |  49500.00 |          3 |      2 |
+|      3 | Priya    | Finance    |  77000.00 |          6 |      4 |
+|      4 | Sneha    | IT         | 107525.00 |          7 |      3 |
+|      5 | Kiran    | Sales      |  38500.00 |          2 |      1 |
+|      6 | Arjun    | IT         |  69575.00 |          5 |      5 |
+|      7 | Divya    | HR         |  44000.00 |          4 |      2 |
+|      8 | Rahul    | Finance    |  71500.00 |          8 |      6 |
+|      9 | Meena    | Sales      |  33000.00 |          1 |      1 |
+|     10 | Suresh   | IT         | 120175.00 |         10 |      7 |
+|     11 | Pooja    | Marketing  |  55000.00 |          3 |      2 |
+|     12 | Vijay    | Finance    |  52800.00 |          4 |      4 |
+|     13 | Neha     | IT         |  91080.00 |          6 |      3 |
+|     14 | Amit     | Sales      |  46200.00 |          5 |      1 |
+|     15 | Swathi   | Marketing  |  63800.00 |          7 |      5 |
+|     16 | Suraj    | IT         | 100000.00 |          5 |      1 |
++--------+----------+------------+-----------+------------+--------+
+16 rows in set (0.00 sec)
+
+-------------------------------------------------------------------------------------------
+
+17. Create a new table called high_salary_employees containing employees whose salary is greater than 60000, using CREATE TABLE ... AS SELECT.
+
+
+create table high_salary_employees like employees;
+
+insert table high_salary_employees select * employees where salary>60000;
+
+select * from high_salary_employees;
++--------+----------+------------+-----------+------------+--------+
+| emp_id | emp_name | department | salary    | experience | status |
++--------+----------+------------+-----------+------------+--------+
+|      1 | Ravi     | IT         |  75900.00 |          4 |      1 |
+|      3 | Priya    | Finance    |  77000.00 |          6 |      4 |
+|      4 | Sneha    | IT         | 107525.00 |          7 |      3 |
+|      6 | Arjun    | IT         |  69575.00 |          5 |      5 |
+|      8 | Rahul    | Finance    |  71500.00 |          8 |      6 |
+|     10 | Suresh   | IT         | 120175.00 |         10 |      7 |
+|     13 | Neha     | IT         |  91080.00 |          6 |      3 |
+|     15 | Swathi   | Marketing  |  63800.00 |          7 |      5 |
+|     16 | Suraj    | IT         | 100000.00 |          5 |      1 |
++--------+----------+------------+-----------+------------+--------+
+9 rows in set (0.01 sec)
+
+-----------------------------------------------------------------------------
+
+18. Assume a table named employees_backup already exists. Write a query to copy all 
+employees from employees into employees_backup using INSERT INTO ... SELECT.
+
+create table employees_backup like employees;
+
+insert into employees_backup select * from employees;
+
+
+select * from employees_backup;
++--------+----------+------------+-----------+------------+--------+
+| emp_id | emp_name | department | salary    | experience | status |
++--------+----------+------------+-----------+------------+--------+
+|      1 | Ravi     | IT         |  75900.00 |          4 |      1 |
+|      2 | Anil     | HR         |  49500.00 |          3 |      2 |
+|      3 | Priya    | Finance    |  77000.00 |          6 |      4 |
+|      4 | Sneha    | IT         | 107525.00 |          7 |      3 |
+|      5 | Kiran    | Sales      |  38500.00 |          2 |      1 |
+|      6 | Arjun    | IT         |  69575.00 |          5 |      5 |
+|      7 | Divya    | HR         |  44000.00 |          4 |      2 |
+|      8 | Rahul    | Finance    |  71500.00 |          8 |      6 |
+|      9 | Meena    | Sales      |  33000.00 |          1 |      1 |
+|     10 | Suresh   | IT         | 120175.00 |         10 |      7 |
+|     11 | Pooja    | Marketing  |  55000.00 |          3 |      2 |
+|     12 | Vijay    | Finance    |  52800.00 |          4 |      4 |
+|     13 | Neha     | IT         |  91080.00 |          6 |      3 |
+|     14 | Amit     | Sales      |  46200.00 |          5 |      1 |
+|     15 | Swathi   | Marketing  |  63800.00 |          7 |      5 |
+|     16 | Suraj    | IT         | 100000.00 |          5 |      1 |
++--------+----------+------------+-----------+------------+--------+
+-----------------------------------------------------------------------------------------------------
+
+19. Write a query to copy only employees from the IT department into an already-existing employees_backup table.
+
+Ans)insert into employees_backup select * from employees where department='IT';
+
+
++--------+----------+------------+-----------+------------+--------+
+| emp_id | emp_name | department | salary    | experience | status |
++--------+----------+------------+-----------+------------+--------+
+|      1 | Ravi     | IT         |  75900.00 |          4 |      1 |
+|      4 | Sneha    | IT         | 107525.00 |          7 |      3 |
+|      6 | Arjun    | IT         |  69575.00 |          5 |      5 |
+|     10 | Suresh   | IT         | 120175.00 |         10 |      7 |
+|     13 | Neha     | IT         |  91080.00 |          6 |      3 |
+|     16 | Suraj    | IT         | 100000.00 |          5 |      1 |
++--------+----------+------------+-----------+------------+--------+
+
+---------------------------------------------------------------------------------------------------------------------
+
+create database companydb;
+use companydb;
+create table employee
+(empid int primary key,ename varchar(30),
+gender varchar(10),dept varchar(20),
+job varchar(20),sal decimal(10,2),
+city varchar(20),age int);
+insert into employee values
+(101,'Ravi','Male','IT','Developer',55000,'Hyderabad',25),
+(102,'Sita','Female','HR','HR Executive',40000,'Chennai',28),
+(103,'Arjun','Male','IT','Tester',45000,'Bangalore',26),
+(104,'Priya','Female','Finance','Accountant',60000,'Hyderabad',30),
+(105,'Kiran','Male','Sales','Sales Executive',35000,'Mumbai',24),
+(106,'Anjali','Female','IT','Developer',70000,'Hyderabad',29),
+(107,'Rahul','Male','HR','Manager',65000,'Delhi',35),
+(108,'Sneha','Female','Sales','Sales Executive',38000,'Mumbai',27),
+(109,'Vijay','Male','Finance','Manager',80000,'Chennai',40),
+(110,'Divya','Female','IT','Developer',75000,'Bangalore',31),
+(111,'Ajay','Male','IT','Developer',52000,'Hyderabad',27),
+(112,'Pooja','Female','HR','HR Executive',42000,'Delhi',26),
+(113,'Manoj','Male','Sales','Manager',68000,'Mumbai',36),
+(114,'Neha','Female','Finance','Accountant',58000,'Hyderabad',29),
+(115,'Karthik','Male','IT','Tester',48000,'Bangalore',25),
+(116,'Meena','Female','Sales','Sales Executive',39000,'Chennai',28),
+(117,'Surya','Male','Finance','Accountant',61000,'Hyderabad',33),
+(118,'Lavanya','Female','IT','Developer',72000,'Hyderabad',30),
+(119,'Ramesh','Male','HR','Manager',67000,'Delhi',38),
+(120,'Keerthi','Female','Sales','Manager',69000,'Mumbai',34);
+
+ select * from employee;
++-------+---------+--------+---------+-----------------+----------+-----------+------+
+| empid | ename   | gender | dept    | job             | sal      | city      | age  |
++-------+---------+--------+---------+-----------------+----------+-----------+------+
+|   101 | Ravi    | Male   | IT      | Developer       | 55000.00 | Hyderabad |   25 |
+|   102 | Sita    | Female | HR      | HR Executive    | 40000.00 | Chennai   |   28 |
+|   103 | Arjun   | Male   | IT      | Tester          | 45000.00 | Bangalore |   26 |
+|   104 | Priya   | Female | Finance | Accountant      | 60000.00 | Hyderabad |   30 |
+|   105 | Kiran   | Male   | Sales   | Sales Executive | 35000.00 | Mumbai    |   24 |
+|   106 | Anjali  | Female | IT      | Developer       | 70000.00 | Hyderabad |   29 |
+|   107 | Rahul   | Male   | HR      | Manager         | 65000.00 | Delhi     |   35 |
+|   108 | Sneha   | Female | Sales   | Sales Executive | 38000.00 | Mumbai    |   27 |
+|   109 | Vijay   | Male   | Finance | Manager         | 80000.00 | Chennai   |   40 |
+|   110 | Divya   | Female | IT      | Developer       | 75000.00 | Bangalore |   31 |
+|   111 | Ajay    | Male   | IT      | Developer       | 52000.00 | Hyderabad |   27 |
+|   112 | Pooja   | Female | HR      | HR Executive    | 42000.00 | Delhi     |   26 |
+|   113 | Manoj   | Male   | Sales   | Manager         | 68000.00 | Mumbai    |   36 |
+|   114 | Neha    | Female | Finance | Accountant      | 58000.00 | Hyderabad |   29 |
+|   115 | Karthik | Male   | IT      | Tester          | 48000.00 | Bangalore |   25 |
+|   116 | Meena   | Female | Sales   | Sales Executive | 39000.00 | Chennai   |   28 |
+|   117 | Surya   | Male   | Finance | Accountant      | 61000.00 | Hyderabad |   33 |
+|   118 | Lavanya | Female | IT      | Developer       | 72000.00 | Hyderabad |   30 |
+|   119 | Ramesh  | Male   | HR      | Manager         | 67000.00 | Delhi     |   38 |
+|   120 | Keerthi | Female | Sales   | Manager         | 69000.00 | Mumbai    |   34 |
++-------+---------+--------+---------+-----------------+----------+-----------+------+
+
+1)Display the total salary of employees in each department.
+
+select dept,sum(sal) from employee group by dept;
+
++---------+-----------+
+| dept    | sum(sal)  |
++---------+-----------+
+| IT      | 417000.00 |
+| HR      | 214000.00 |
+| Finance | 259000.00 |
+| Sales   | 249000.00 |
++---------+-----------+
+4 rows in set (0.00 sec)
+
+--------------------------------------------------------------------------------------------
+
+2)Display the number of employees in each department.
+
+select dept,count(*) from employee group by dept;
+
++---------+----------+
+| dept    | count(*) |
++---------+----------+
+| IT      |        7 |
+| HR      |        4 |
+| Finance |        4 |
+| Sales   |        5 |
++---------+----------+
+4 rows in set (0.01 sec)
+----------------------------------------------------------------------------------------------------
+
+3)Display the average salary of employees in each department.
+
+select dept,avg(sal) from employee group by dept;
+
++---------+--------------+
+| dept    | avg(sal)     |
++---------+--------------+
+| IT      | 59571.428571 |
+| HR      | 53500.000000 |
+| Finance | 64750.000000 |
+| Sales   | 49800.000000 |
++---------+--------------+
+4 rows in set (0.01 sec)
+------------------------------------------------------------------------------------------------------------
+4)Display the maximum salary in each department.
+
+select dept,max(sal) from employee group by dept;
+
++---------+----------+
+| dept    | max(sal) |
++---------+----------+
+| IT      | 75000.00 |
+| HR      | 67000.00 |
+| Finance | 80000.00 |
+| Sales   | 69000.00 |
++---------+----------+
+4 rows in set (0.01 sec)
+----------------------------------------------------------------------------------------------------------------
+5)Display the minimum salary in each department.
+
+select dept,min(sal) from employee group by dept;
+
++---------+----------+
+| dept    | min(sal) |
++---------+----------+
+| IT      | 45000.00 |
+| HR      | 40000.00 |
+| Finance | 58000.00 |
+| Sales   | 35000.00 |
++---------+----------+
+4 rows in set (0.00 sec)
+-------------------------------------------------------------------------------------------------------------
+6)Display the total number of employees based on gender.
+
+select gender,count(*) from employee group by gender;
+
++--------+----------+
+| gender | count(*) |
++--------+----------+
+| Male   |       10 |
+| Female |       10 |
++--------+----------+
+2 rows in set (0.00 sec)
+--------------------------------------------------------------------------------------------------------
+7)Display the average salary of employees based on gender.
+
+select gender,avg(sal) from employee group by gender;
+
++--------+--------------+
+| gender | avg(sal)     |
++--------+--------------+
+| Male   | 57600.000000 |
+| Female | 56300.000000 |
++--------+--------------+
+2 rows in set (0.00 sec)
+---------------------------------------------------------------------------------------------------------
+8)Display the number of employees for each job role.
+
+select job,count(*) from employee group by job;
+
++-----------------+----------+
+| job             | count(*) |
++-----------------+----------+
+| Developer       |        5 |
+| HR Executive    |        2 |
+| Tester          |        2 |
+| Accountant      |        3 |
+| Sales Executive |        3 |
+| Manager         |        5 |
++-----------------+----------+
+6 rows in set (0.00 sec)
+-----------------------------------------------------------------------------------------------------------
+9)Display the total salary for each department and job.
+
+select dept,job,sum(sal) from employee group by dept,job;
+
++---------+-----------------+-----------+
+| dept    | job             | sum(sal)  |
++---------+-----------------+-----------+
+| IT      | Developer       | 324000.00 |
+| HR      | HR Executive    |  82000.00 |
+| IT      | Tester          |  93000.00 |
+| Finance | Accountant      | 179000.00 |
+| Sales   | Sales Executive | 112000.00 |
+| HR      | Manager         | 132000.00 |
+| Finance | Manager         |  80000.00 |
+| Sales   | Manager         | 137000.00 |
++---------+-----------------+-----------+
+8 rows in set (0.00 sec)
+--------------------------------------------------------------------------------------------------------------------
+10)Display the number of employees in each city.
+
+select city,count(*) from employee group by city;
+
++-----------+----------+
+| city      | count(*) |
++-----------+----------+
+| Hyderabad |        7 |
+| Chennai   |        3 |
+| Bangalore |        3 |
+| Mumbai    |        4 |
+| Delhi     |        3 |
++-----------+----------+
+5 rows in set (0.00 sec)
+-------------------------------------------------------------------------------------------------------------------------------
+
+11)Display departments having more than 5 employees.
+
+select dept,count(*) as emp from employee group by dept having emp>5;
+
++------+-----+
+| dept | emp |
++------+-----+
+| IT   |   7 |
++------+-----+
+1 row in set (0.01 sec)
+-------------------------------------------------------------------------------------------------------------------
+
+12)Display departments whose average salary is greater than 50000.
+
+select dept,avg(sal) as sal from employee group by dept having sal>50000;
+
++---------+--------------+
+| dept    | sal          |
++---------+--------------+
+| IT      | 59571.428571 |
+| HR      | 53500.000000 |
+| Finance | 64750.000000 |
++---------+--------------+
+3 rows in set (0.00 sec)
+-----------------------------------------------------------------------------------------------------------------
+
+13)Display job roles where the maximum salary is greater than 80000.
+
+select job,max(sal) as sal from employee group by job having sal>80000;
+
+Empty set (0.01 sec)
+
+NO salary is grater than 80000.
+--------------------------------------------------------------------------------------------------------------------
+
+14)Display cities having more than 3 employees.
+
+select city,count(*) as emp from employee group by city having emp>3;
+
++-----------+-----+
+| city      | emp |
++-----------+-----+
+| Hyderabad |   7 |
+| Mumbai    |   4 |
++-----------+-----+
+2 rows in set (0.00 sec)
+----------------------------------------------------------------------------------------------------------------------
+
+15)Display genders whose total salary is greater than 20000.
+
+select gender,avg(sal) from employee group by gender having avg(sal)>200000;
+
++--------+--------------+
+| gender | sal          |
++--------+--------------+
+| Male   | 57600.000000 |
+| Female | 56300.000000 |
++--------+--------------+
+2 rows in set (0.00 sec)
+-----------------------------------------------------------------------------------------------------------------------------
+
+16)Display departments where the minimum salary is greater than 30000.
+
+select deot,min(sal)as sal from employee group by dept having sal>30000;
+
++---------+----------+
+| dept    | sal      |
++---------+----------+
+| IT      | 45000.00 |
+| HR      | 40000.00 |
+| Finance | 58000.00 |
+| Sales   | 35000.00 |
++---------+----------+
+--------------------------------------------------------------------------------------------------------------------
+
+17)Display job roles having at least 2 employees.
+
+select job,count(*)as emp from employee group by job having emp<=2;
+
++--------------+-----+
+| job          | emp |
++--------------+-----+
+| HR Executive |   2 |
+| Tester       |   2 |
++--------------+-----+
+2 rows in set (0.00 sec)
+----------------------------------------------------------------------------------------------------------------------------
+
+18)Display departments where the total salary is less than 300000.
+
+select dept,sum(sal) as sal from employee group by dept having sal<300000;
+
++---------+-----------+
+| dept    | sal       |
++---------+-----------+
+| HR      | 214000.00 |
+| Finance | 259000.00 |
+| Sales   | 249000.00 |
++---------+-----------+
+3 rows in set (0.02 sec)
+----------------------------------------------------------------------------------------------------------------------------
+
+19)Display cities where the average age is greater than 30.
+
+select city,avg(age) as age from employee group by city having age>30;
+
++---------+---------+
+| city    | age     |
++---------+---------+
+| Chennai | 32.0000 |
+| Mumbai  | 30.2500 |
+| Delhi   | 33.0000 |
++---------+---------+
+3 rows in set (0.01 sec)
+---------------------------------------------------------------------------------------------------------------------------------
+
+20)Display departments where the maximum salary is less than 70000.
+
+select dept,max(sal) as sal from employee group by dept having dept<70000;
+
++---------+----------+
+| dept    | sal      |
++---------+----------+
+| IT      | 75000.00 |
+| HR      | 67000.00 |
+| Finance | 80000.00 |
+| Sales   | 69000.00 |
++---------+----------+
+4 rows in set, 2 warnings (0.01 sec)
+-------------------------------------------------------------------------------------------------------------
+
+21)Display all employee details sorted by salary in ascending order.
+
+select * from employee order by sal;
+
++-------+---------+--------+---------+-----------------+----------+-----------+------+
+| empid | ename   | gender | dept    | job             | sal      | city      | age  |
++-------+---------+--------+---------+-----------------+----------+-----------+------+
+|   105 | Kiran   | Male   | Sales   | Sales Executive | 35000.00 | Mumbai    |   24 |
+|   108 | Sneha   | Female | Sales   | Sales Executive | 38000.00 | Mumbai    |   27 |
+|   116 | Meena   | Female | Sales   | Sales Executive | 39000.00 | Chennai   |   28 |
+|   102 | Sita    | Female | HR      | HR Executive    | 40000.00 | Chennai   |   28 |
+|   112 | Pooja   | Female | HR      | HR Executive    | 42000.00 | Delhi     |   26 |
+|   103 | Arjun   | Male   | IT      | Tester          | 45000.00 | Bangalore |   26 |
+|   115 | Karthik | Male   | IT      | Tester          | 48000.00 | Bangalore |   25 |
+|   111 | Ajay    | Male   | IT      | Developer       | 52000.00 | Hyderabad |   27 |
+|   101 | Ravi    | Male   | IT      | Developer       | 55000.00 | Hyderabad |   25 |
+|   114 | Neha    | Female | Finance | Accountant      | 58000.00 | Hyderabad |   29 |
+|   104 | Priya   | Female | Finance | Accountant      | 60000.00 | Hyderabad |   30 |
+|   117 | Surya   | Male   | Finance | Accountant      | 61000.00 | Hyderabad |   33 |
+|   107 | Rahul   | Male   | HR      | Manager         | 65000.00 | Delhi     |   35 |
+|   119 | Ramesh  | Male   | HR      | Manager         | 67000.00 | Delhi     |   38 |
+|   113 | Manoj   | Male   | Sales   | Manager         | 68000.00 | Mumbai    |   36 |
+|   120 | Keerthi | Female | Sales   | Manager         | 69000.00 | Mumbai    |   34 |
+|   106 | Anjali  | Female | IT      | Developer       | 70000.00 | Hyderabad |   29 |
+|   118 | Lavanya | Female | IT      | Developer       | 72000.00 | Hyderabad |   30 |
+|   110 | Divya   | Female | IT      | Developer       | 75000.00 | Bangalore |   31 |
+|   109 | Vijay   | Male   | Finance | Manager         | 80000.00 | Chennai   |   40 |
++-------+---------+--------+---------+-----------------+----------+-----------+------+
+20 rows in set (0.00 sec)
+----------------------------------------------------------------------------------------------------------------------
+
+22)Display all employee details sorted by salary in descending order.
+
+select * from employee order by sal desc;
+
++-------+---------+--------+---------+-----------------+----------+-----------+------+
+| empid | ename   | gender | dept    | job             | sal      | city      | age  |
++-------+---------+--------+---------+-----------------+----------+-----------+------+
+|   109 | Vijay   | Male   | Finance | Manager         | 80000.00 | Chennai   |   40 |
+|   110 | Divya   | Female | IT      | Developer       | 75000.00 | Bangalore |   31 |
+|   118 | Lavanya | Female | IT      | Developer       | 72000.00 | Hyderabad |   30 |
+|   106 | Anjali  | Female | IT      | Developer       | 70000.00 | Hyderabad |   29 |
+|   120 | Keerthi | Female | Sales   | Manager         | 69000.00 | Mumbai    |   34 |
+|   113 | Manoj   | Male   | Sales   | Manager         | 68000.00 | Mumbai    |   36 |
+|   119 | Ramesh  | Male   | HR      | Manager         | 67000.00 | Delhi     |   38 |
+|   107 | Rahul   | Male   | HR      | Manager         | 65000.00 | Delhi     |   35 |
+|   117 | Surya   | Male   | Finance | Accountant      | 61000.00 | Hyderabad |   33 |
+|   104 | Priya   | Female | Finance | Accountant      | 60000.00 | Hyderabad |   30 |
+|   114 | Neha    | Female | Finance | Accountant      | 58000.00 | Hyderabad |   29 |
+|   101 | Ravi    | Male   | IT      | Developer       | 55000.00 | Hyderabad |   25 |
+|   111 | Ajay    | Male   | IT      | Developer       | 52000.00 | Hyderabad |   27 |
+|   115 | Karthik | Male   | IT      | Tester          | 48000.00 | Bangalore |   25 |
+|   103 | Arjun   | Male   | IT      | Tester          | 45000.00 | Bangalore |   26 |
+|   112 | Pooja   | Female | HR      | HR Executive    | 42000.00 | Delhi     |   26 |
+|   102 | Sita    | Female | HR      | HR Executive    | 40000.00 | Chennai   |   28 |
+|   116 | Meena   | Female | Sales   | Sales Executive | 39000.00 | Chennai   |   28 |
+|   108 | Sneha   | Female | Sales   | Sales Executive | 38000.00 | Mumbai    |   27 |
+|   105 | Kiran   | Male   | Sales   | Sales Executive | 35000.00 | Mumbai    |   24 |
++-------+---------+--------+---------+-----------------+----------+-----------+------+
+20 rows in set (0.00 sec)
+-------------------------------------------------------------------------------------------------------------------
+
+23)Display employees sorted by department in ascending order.
+
+select * from employee order by dept desc;
+
++-------+---------+--------+---------+-----------------+----------+-----------+------+
+| empid | ename   | gender | dept    | job             | sal      | city      | age  |
++-------+---------+--------+---------+-----------------+----------+-----------+------+
+|   105 | Kiran   | Male   | Sales   | Sales Executive | 35000.00 | Mumbai    |   24 |
+|   108 | Sneha   | Female | Sales   | Sales Executive | 38000.00 | Mumbai    |   27 |
+|   113 | Manoj   | Male   | Sales   | Manager         | 68000.00 | Mumbai    |   36 |
+|   116 | Meena   | Female | Sales   | Sales Executive | 39000.00 | Chennai   |   28 |
+|   120 | Keerthi | Female | Sales   | Manager         | 69000.00 | Mumbai    |   34 |
+|   101 | Ravi    | Male   | IT      | Developer       | 55000.00 | Hyderabad |   25 |
+|   103 | Arjun   | Male   | IT      | Tester          | 45000.00 | Bangalore |   26 |
+|   106 | Anjali  | Female | IT      | Developer       | 70000.00 | Hyderabad |   29 |
+|   110 | Divya   | Female | IT      | Developer       | 75000.00 | Bangalore |   31 |
+|   111 | Ajay    | Male   | IT      | Developer       | 52000.00 | Hyderabad |   27 |
+|   115 | Karthik | Male   | IT      | Tester          | 48000.00 | Bangalore |   25 |
+|   118 | Lavanya | Female | IT      | Developer       | 72000.00 | Hyderabad |   30 |
+|   102 | Sita    | Female | HR      | HR Executive    | 40000.00 | Chennai   |   28 |
+|   107 | Rahul   | Male   | HR      | Manager         | 65000.00 | Delhi     |   35 |
+|   112 | Pooja   | Female | HR      | HR Executive    | 42000.00 | Delhi     |   26 |
+|   119 | Ramesh  | Male   | HR      | Manager         | 67000.00 | Delhi     |   38 |
+|   104 | Priya   | Female | Finance | Accountant      | 60000.00 | Hyderabad |   30 |
+|   109 | Vijay   | Male   | Finance | Manager         | 80000.00 | Chennai   |   40 |
+|   114 | Neha    | Female | Finance | Accountant      | 58000.00 | Hyderabad |   29 |
+|   117 | Surya   | Male   | Finance | Accountant      | 61000.00 | Hyderabad |   33 |
++-------+---------+--------+---------+-----------------+----------+-----------+------+
+-----------------------------------------------------------------------------------------------------------------------
+
+24)Display employees sorted by department (ascending) and salary (descending).
+
+select * from employee order by dept, sal desc;
+
++-------+---------+--------+---------+-----------------+----------+-----------+------+
+| empid | ename   | gender | dept    | job             | sal      | city      | age  |
++-------+---------+--------+---------+-----------------+----------+-----------+------+
+|   109 | Vijay   | Male   | Finance | Manager         | 80000.00 | Chennai   |   40 |
+|   117 | Surya   | Male   | Finance | Accountant      | 61000.00 | Hyderabad |   33 |
+|   104 | Priya   | Female | Finance | Accountant      | 60000.00 | Hyderabad |   30 |
+|   114 | Neha    | Female | Finance | Accountant      | 58000.00 | Hyderabad |   29 |
+|   119 | Ramesh  | Male   | HR      | Manager         | 67000.00 | Delhi     |   38 |
+|   107 | Rahul   | Male   | HR      | Manager         | 65000.00 | Delhi     |   35 |
+|   112 | Pooja   | Female | HR      | HR Executive    | 42000.00 | Delhi     |   26 |
+|   102 | Sita    | Female | HR      | HR Executive    | 40000.00 | Chennai   |   28 |
+|   110 | Divya   | Female | IT      | Developer       | 75000.00 | Bangalore |   31 |
+|   118 | Lavanya | Female | IT      | Developer       | 72000.00 | Hyderabad |   30 |
+|   106 | Anjali  | Female | IT      | Developer       | 70000.00 | Hyderabad |   29 |
+|   101 | Ravi    | Male   | IT      | Developer       | 55000.00 | Hyderabad |   25 |
+|   111 | Ajay    | Male   | IT      | Developer       | 52000.00 | Hyderabad |   27 |
+|   115 | Karthik | Male   | IT      | Tester          | 48000.00 | Bangalore |   25 |
+|   103 | Arjun   | Male   | IT      | Tester          | 45000.00 | Bangalore |   26 |
+|   120 | Keerthi | Female | Sales   | Manager         | 69000.00 | Mumbai    |   34 |
+|   113 | Manoj   | Male   | Sales   | Manager         | 68000.00 | Mumbai    |   36 |
+|   116 | Meena   | Female | Sales   | Sales Executive | 39000.00 | Chennai   |   28 |
+|   108 | Sneha   | Female | Sales   | Sales Executive | 38000.00 | Mumbai    |   27 |
+|   105 | Kiran   | Male   | Sales   | Sales Executive | 35000.00 | Mumbai    |   24 |
++-------+---------+--------+---------+-----------------+----------+-----------+------+
+-----------------------------------------------------------------------------------------------------------------------------
+
+25)Display employees sorted by city and employee name.
+
+select * from employee order by city;
+
++-------+---------+--------+---------+-----------------+----------+-----------+------+
+| empid | ename   | gender | dept    | job             | sal      | city      | age  |
++-------+---------+--------+---------+-----------------+----------+-----------+------+
+|   103 | Arjun   | Male   | IT      | Tester          | 45000.00 | Bangalore |   26 |
+|   110 | Divya   | Female | IT      | Developer       | 75000.00 | Bangalore |   31 |
+|   115 | Karthik | Male   | IT      | Tester          | 48000.00 | Bangalore |   25 |
+|   102 | Sita    | Female | HR      | HR Executive    | 40000.00 | Chennai   |   28 |
+|   109 | Vijay   | Male   | Finance | Manager         | 80000.00 | Chennai   |   40 |
+|   116 | Meena   | Female | Sales   | Sales Executive | 39000.00 | Chennai   |   28 |
+|   107 | Rahul   | Male   | HR      | Manager         | 65000.00 | Delhi     |   35 |
+|   112 | Pooja   | Female | HR      | HR Executive    | 42000.00 | Delhi     |   26 |
+|   119 | Ramesh  | Male   | HR      | Manager         | 67000.00 | Delhi     |   38 |
+|   101 | Ravi    | Male   | IT      | Developer       | 55000.00 | Hyderabad |   25 |
+|   104 | Priya   | Female | Finance | Accountant      | 60000.00 | Hyderabad |   30 |
+|   106 | Anjali  | Female | IT      | Developer       | 70000.00 | Hyderabad |   29 |
+|   111 | Ajay    | Male   | IT      | Developer       | 52000.00 | Hyderabad |   27 |
+|   114 | Neha    | Female | Finance | Accountant      | 58000.00 | Hyderabad |   29 |
+|   117 | Surya   | Male   | Finance | Accountant      | 61000.00 | Hyderabad |   33 |
+|   118 | Lavanya | Female | IT      | Developer       | 72000.00 | Hyderabad |   30 |
+|   105 | Kiran   | Male   | Sales   | Sales Executive | 35000.00 | Mumbai    |   24 |
+|   108 | Sneha   | Female | Sales   | Sales Executive | 38000.00 | Mumbai    |   27 |
+|   113 | Manoj   | Male   | Sales   | Manager         | 68000.00 | Mumbai    |   36 |
+|   120 | Keerthi | Female | Sales   | Manager         | 69000.00 | Mumbai    |   34 |
++-------+---------+--------+---------+-----------------+----------+-----------+------+
+20 rows in set (0.00 sec)
+-------------------------------------------------------------------------------------------------------
+
+26)Display employees sorted by age from youngest to oldest.
+
+select * from employee order by sal;
+
++-------+---------+--------+---------+-----------------+----------+-----------+------+
+| empid | ename   | gender | dept    | job             | sal      | city      | age  |
++-------+---------+--------+---------+-----------------+----------+-----------+------+
+|   105 | Kiran   | Male   | Sales   | Sales Executive | 35000.00 | Mumbai    |   24 |
+|   108 | Sneha   | Female | Sales   | Sales Executive | 38000.00 | Mumbai    |   27 |
+|   116 | Meena   | Female | Sales   | Sales Executive | 39000.00 | Chennai   |   28 |
+|   102 | Sita    | Female | HR      | HR Executive    | 40000.00 | Chennai   |   28 |
+|   112 | Pooja   | Female | HR      | HR Executive    | 42000.00 | Delhi     |   26 |
+|   103 | Arjun   | Male   | IT      | Tester          | 45000.00 | Bangalore |   26 |
+|   115 | Karthik | Male   | IT      | Tester          | 48000.00 | Bangalore |   25 |
+|   111 | Ajay    | Male   | IT      | Developer       | 52000.00 | Hyderabad |   27 |
+|   101 | Ravi    | Male   | IT      | Developer       | 55000.00 | Hyderabad |   25 |
+|   114 | Neha    | Female | Finance | Accountant      | 58000.00 | Hyderabad |   29 |
+|   104 | Priya   | Female | Finance | Accountant      | 60000.00 | Hyderabad |   30 |
+|   117 | Surya   | Male   | Finance | Accountant      | 61000.00 | Hyderabad |   33 |
+|   107 | Rahul   | Male   | HR      | Manager         | 65000.00 | Delhi     |   35 |
+|   119 | Ramesh  | Male   | HR      | Manager         | 67000.00 | Delhi     |   38 |
+|   113 | Manoj   | Male   | Sales   | Manager         | 68000.00 | Mumbai    |   36 |
+|   120 | Keerthi | Female | Sales   | Manager         | 69000.00 | Mumbai    |   34 |
+|   106 | Anjali  | Female | IT      | Developer       | 70000.00 | Hyderabad |   29 |
+|   118 | Lavanya | Female | IT      | Developer       | 72000.00 | Hyderabad |   30 |
+|   110 | Divya   | Female | IT      | Developer       | 75000.00 | Bangalore |   31 |
+|   109 | Vijay   | Male   | Finance | Manager         | 80000.00 | Chennai   |   40 |
++-------+---------+--------+---------+-----------------+----------+-----------+------+
+20 rows in set (0.00 sec)
+----------------------------------------------------------------------------------------------------------------
+
+27)Display employees sorted by age from oldest to youngest.
+
+select * from employee order by sal desc;
+
++-------+---------+--------+---------+-----------------+----------+-----------+------+
+| empid | ename   | gender | dept    | job             | sal      | city      | age  |
++-------+---------+--------+---------+-----------------+----------+-----------+------+
+|   109 | Vijay   | Male   | Finance | Manager         | 80000.00 | Chennai   |   40 |
+|   110 | Divya   | Female | IT      | Developer       | 75000.00 | Bangalore |   31 |
+|   118 | Lavanya | Female | IT      | Developer       | 72000.00 | Hyderabad |   30 |
+|   106 | Anjali  | Female | IT      | Developer       | 70000.00 | Hyderabad |   29 |
+|   120 | Keerthi | Female | Sales   | Manager         | 69000.00 | Mumbai    |   34 |
+|   113 | Manoj   | Male   | Sales   | Manager         | 68000.00 | Mumbai    |   36 |
+|   119 | Ramesh  | Male   | HR      | Manager         | 67000.00 | Delhi     |   38 |
+|   107 | Rahul   | Male   | HR      | Manager         | 65000.00 | Delhi     |   35 |
+|   117 | Surya   | Male   | Finance | Accountant      | 61000.00 | Hyderabad |   33 |
+|   104 | Priya   | Female | Finance | Accountant      | 60000.00 | Hyderabad |   30 |
+|   114 | Neha    | Female | Finance | Accountant      | 58000.00 | Hyderabad |   29 |
+|   101 | Ravi    | Male   | IT      | Developer       | 55000.00 | Hyderabad |   25 |
+|   111 | Ajay    | Male   | IT      | Developer       | 52000.00 | Hyderabad |   27 |
+|   115 | Karthik | Male   | IT      | Tester          | 48000.00 | Bangalore |   25 |
+|   103 | Arjun   | Male   | IT      | Tester          | 45000.00 | Bangalore |   26 |
+|   112 | Pooja   | Female | HR      | HR Executive    | 42000.00 | Delhi     |   26 |
+|   102 | Sita    | Female | HR      | HR Executive    | 40000.00 | Chennai   |   28 |
+|   116 | Meena   | Female | Sales   | Sales Executive | 39000.00 | Chennai   |   28 |
+|   108 | Sneha   | Female | Sales   | Sales Executive | 38000.00 | Mumbai    |   27 |
+|   105 | Kiran   | Male   | Sales   | Sales Executive | 35000.00 | Mumbai    |   24 |
++-------+---------+--------+---------+-----------------+----------+-----------+------+
+20 rows in set (0.00 sec)
+----------------------------------------------------------------------------------------------------------------------
+
+28)Display employees sorted by gender and then salary in descending order.
+
+select * from employee order by gender desc,sal desc;
+
++-------+---------+--------+---------+-----------------+----------+-----------+------+
+| empid | ename   | gender | dept    | job             | sal      | city      | age  |
++-------+---------+--------+---------+-----------------+----------+-----------+------+
+|   109 | Vijay   | Male   | Finance | Manager         | 80000.00 | Chennai   |   40 |
+|   113 | Manoj   | Male   | Sales   | Manager         | 68000.00 | Mumbai    |   36 |
+|   119 | Ramesh  | Male   | HR      | Manager         | 67000.00 | Delhi     |   38 |
+|   107 | Rahul   | Male   | HR      | Manager         | 65000.00 | Delhi     |   35 |
+|   117 | Surya   | Male   | Finance | Accountant      | 61000.00 | Hyderabad |   33 |
+|   101 | Ravi    | Male   | IT      | Developer       | 55000.00 | Hyderabad |   25 |
+|   111 | Ajay    | Male   | IT      | Developer       | 52000.00 | Hyderabad |   27 |
+|   115 | Karthik | Male   | IT      | Tester          | 48000.00 | Bangalore |   25 |
+|   103 | Arjun   | Male   | IT      | Tester          | 45000.00 | Bangalore |   26 |
+|   105 | Kiran   | Male   | Sales   | Sales Executive | 35000.00 | Mumbai    |   24 |
+|   110 | Divya   | Female | IT      | Developer       | 75000.00 | Bangalore |   31 |
+|   118 | Lavanya | Female | IT      | Developer       | 72000.00 | Hyderabad |   30 |
+|   106 | Anjali  | Female | IT      | Developer       | 70000.00 | Hyderabad |   29 |
+|   120 | Keerthi | Female | Sales   | Manager         | 69000.00 | Mumbai    |   34 |
+|   104 | Priya   | Female | Finance | Accountant      | 60000.00 | Hyderabad |   30 |
+|   114 | Neha    | Female | Finance | Accountant      | 58000.00 | Hyderabad |   29 |
+|   112 | Pooja   | Female | HR      | HR Executive    | 42000.00 | Delhi     |   26 |
+|   102 | Sita    | Female | HR      | HR Executive    | 40000.00 | Chennai   |   28 |
+|   116 | Meena   | Female | Sales   | Sales Executive | 39000.00 | Chennai   |   28 |
+|   108 | Sneha   | Female | Sales   | Sales Executive | 38000.00 | Mumbai    |   27 |
++-------+---------+--------+---------+-----------------+----------+-----------+------+
+20 rows in set (0.00 sec)
+------------------------------------------------------------------------------------------------------------------------
+
+29)Display employees sorted by job, department, and salary.
+
+select * from employee order by job,dept,sal;
+
++-------+---------+--------+---------+-----------------+----------+-----------+------+
+| empid | ename   | gender | dept    | job             | sal      | city      | age  |
++-------+---------+--------+---------+-----------------+----------+-----------+------+
+|   114 | Neha    | Female | Finance | Accountant      | 58000.00 | Hyderabad |   29 |
+|   104 | Priya   | Female | Finance | Accountant      | 60000.00 | Hyderabad |   30 |
+|   117 | Surya   | Male   | Finance | Accountant      | 61000.00 | Hyderabad |   33 |
+|   111 | Ajay    | Male   | IT      | Developer       | 52000.00 | Hyderabad |   27 |
+|   101 | Ravi    | Male   | IT      | Developer       | 55000.00 | Hyderabad |   25 |
+|   106 | Anjali  | Female | IT      | Developer       | 70000.00 | Hyderabad |   29 |
+|   118 | Lavanya | Female | IT      | Developer       | 72000.00 | Hyderabad |   30 |
+|   110 | Divya   | Female | IT      | Developer       | 75000.00 | Bangalore |   31 |
+|   102 | Sita    | Female | HR      | HR Executive    | 40000.00 | Chennai   |   28 |
+|   112 | Pooja   | Female | HR      | HR Executive    | 42000.00 | Delhi     |   26 |
+|   109 | Vijay   | Male   | Finance | Manager         | 80000.00 | Chennai   |   40 |
+|   107 | Rahul   | Male   | HR      | Manager         | 65000.00 | Delhi     |   35 |
+|   119 | Ramesh  | Male   | HR      | Manager         | 67000.00 | Delhi     |   38 |
+|   113 | Manoj   | Male   | Sales   | Manager         | 68000.00 | Mumbai    |   36 |
+|   120 | Keerthi | Female | Sales   | Manager         | 69000.00 | Mumbai    |   34 |
+|   105 | Kiran   | Male   | Sales   | Sales Executive | 35000.00 | Mumbai    |   24 |
+|   108 | Sneha   | Female | Sales   | Sales Executive | 38000.00 | Mumbai    |   27 |
+|   116 | Meena   | Female | Sales   | Sales Executive | 39000.00 | Chennai   |   28 |
+|   103 | Arjun   | Male   | IT      | Tester          | 45000.00 | Bangalore |   26 |
+|   115 | Karthik | Male   | IT      | Tester          | 48000.00 | Bangalore |   25 |
++-------+---------+--------+---------+-----------------+----------+-----------+------+
+---------------------------------------------------------------------------------------------------------------
+
+30)Display employees sorted by department (ascending), job (ascending), and employee name (ascending).
+
+select * from employee order by dept,job,ename;
+
++-------+---------+--------+---------+-----------------+----------+-----------+------+
+| empid | ename   | gender | dept    | job             | sal      | city      | age  |
++-------+---------+--------+---------+-----------------+----------+-----------+------+
+|   114 | Neha    | Female | Finance | Accountant      | 58000.00 | Hyderabad |   29 |
+|   104 | Priya   | Female | Finance | Accountant      | 60000.00 | Hyderabad |   30 |
+|   117 | Surya   | Male   | Finance | Accountant      | 61000.00 | Hyderabad |   33 |
+|   109 | Vijay   | Male   | Finance | Manager         | 80000.00 | Chennai   |   40 |
+|   112 | Pooja   | Female | HR      | HR Executive    | 42000.00 | Delhi     |   26 |
+|   102 | Sita    | Female | HR      | HR Executive    | 40000.00 | Chennai   |   28 |
+|   107 | Rahul   | Male   | HR      | Manager         | 65000.00 | Delhi     |   35 |
+|   119 | Ramesh  | Male   | HR      | Manager         | 67000.00 | Delhi     |   38 |
+|   111 | Ajay    | Male   | IT      | Developer       | 52000.00 | Hyderabad |   27 |
+|   106 | Anjali  | Female | IT      | Developer       | 70000.00 | Hyderabad |   29 |
+|   110 | Divya   | Female | IT      | Developer       | 75000.00 | Bangalore |   31 |
+|   118 | Lavanya | Female | IT      | Developer       | 72000.00 | Hyderabad |   30 |
+|   101 | Ravi    | Male   | IT      | Developer       | 55000.00 | Hyderabad |   25 |
+|   103 | Arjun   | Male   | IT      | Tester          | 45000.00 | Bangalore |   26 |
+|   115 | Karthik | Male   | IT      | Tester          | 48000.00 | Bangalore |   25 |
+|   120 | Keerthi | Female | Sales   | Manager         | 69000.00 | Mumbai    |   34 |
+|   113 | Manoj   | Male   | Sales   | Manager         | 68000.00 | Mumbai    |   36 |
+|   105 | Kiran   | Male   | Sales   | Sales Executive | 35000.00 | Mumbai    |   24 |
+|   116 | Meena   | Female | Sales   | Sales Executive | 39000.00 | Chennai   |   28 |
+|   108 | Sneha   | Female | Sales   | Sales Executive | 38000.00 | Mumbai    |   27 |
++-------+---------+--------+---------+-----------------+----------+-----------+------+
+20 rows in set (0.00 sec)
+--------------------------------------------------------------------------------------------------------------
+
+31)Display the department-wise average salary of employees whose salary is greater than ₹40,000.
+
+select dept,avg(sal) as sal from employee having sal>40000;
+
++---------+--------------+
+| dept    | sal          |
++---------+--------------+
+| IT      | 59571.428571 |
+| HR      | 53500.000000 |
+| Finance | 64750.000000 |
+| Sales   | 49800.000000 |
++---------+--------------+
+4 rows in set (0.00 sec)
+--------------------------------------------------------------------------------------------------------------------
+
+32)Display the number of employees in each department whose age is greater than 25, showing only 
+departments with more than 2 employees.
+
+select dept,count(*) as emp from employee where age>25 group by dept having emp>2;
+
++---------+-----+
+| dept    | emp |
++---------+-----+
+| HR      |   4 |
+| IT      |   5 |
+| Finance |   4 |
+| Sales   |   4 |
++---------+-----+
+4 rows in set (0.00 sec)
+-----------------------------------------------------------------------------------------------------------------------
+
+33)Display the department-wise maximum salary of employees who live in Hyderabad, showing only departments whose
+ maximum salary is greater than ₹50,000.
+ 
+ select dept,max(sal) as maxsal from employee where city='Hyderabad' group by dept having maxsal>50000;
+ 
+ +---------+----------+
+| dept    | maxsal   |
++---------+----------+
+| IT      | 72000.00 |
+| Finance | 61000.00 |
++---------+----------+
+2 rows in set (0.01 sec)
+-------------------------------------------------------------------------------------------------------------------------------
+ 
+34)Display the number of male employees in each department, showing only departments with at least 2 male employees.
+
+select dept,count(*) memp from employee where gender='Male' group by dept having memp>2;
+
++------+------+
+| dept | memp |
++------+------+
+| IT   |    4 |
++------+------+
+1 row in set (0.00 sec)
+--------------------------------------------------------------------------------------------------------------------------------
+
+35)Display the city-wise average salary of employees whose age is greater than 25, showing only cities where the average salary 
+is greater than ₹50,000.
+
+select city,avg(sal) as asal from employee where age>25 group by city having asal>50000;
+
++-----------+--------------+
+| city      | asal         |
++-----------+--------------+
+| Chennai   | 53000.000000 |
+| Bangalore | 60000.000000 |
+| Hyderabad | 62166.666667 |
+| Delhi     | 58000.000000 |
+| Mumbai    | 58333.333333 |
++-----------+--------------+
+5 rows in set (0.00 sec)
+---------------------------------------------------------------------------------------------------------------------------------
+
+36)Display the first 5 employees from the Employee table.
+
+select * from employee limit 5;
+
+mysql> select * from employee limit 5;
++-------+-------+--------+---------+-----------------+----------+-----------+------+
+| empid | ename | gender | dept    | job             | sal      | city      | age  |
++-------+-------+--------+---------+-----------------+----------+-----------+------+
+|   101 | Ravi  | Male   | IT      | Developer       | 55000.00 | Hyderabad |   25 |
+|   102 | Sita  | Female | HR      | HR Executive    | 40000.00 | Chennai   |   28 |
+|   103 | Arjun | Male   | IT      | Tester          | 45000.00 | Bangalore |   26 |
+|   104 | Priya | Female | Finance | Accountant      | 60000.00 | Hyderabad |   30 |
+|   105 | Kiran | Male   | Sales   | Sales Executive | 35000.00 | Mumbai    |   24 |
++-------+-------+--------+---------+-----------------+----------+-----------+------+
+5 rows in set (0.00 sec)
+---------------------------------------------------------------------------------------------------------------------------------
+
+37)Display 5 employees, skipping the first 5 employees.
+
+select * from employee limit 5 offset 5;
+
++-------+--------+--------+---------+-----------------+----------+-----------+------+
+| empid | ename  | gender | dept    | job             | sal      | city      | age  |
++-------+--------+--------+---------+-----------------+----------+-----------+------+
+|   106 | Anjali | Female | IT      | Developer       | 70000.00 | Hyderabad |   29 |
+|   107 | Rahul  | Male   | HR      | Manager         | 65000.00 | Delhi     |   35 |
+|   108 | Sneha  | Female | Sales   | Sales Executive | 38000.00 | Mumbai    |   27 |
+|   109 | Vijay  | Male   | Finance | Manager         | 80000.00 | Chennai   |   40 |
+|   110 | Divya  | Female | IT      | Developer       | 75000.00 | Bangalore |   31 |
++-------+--------+--------+---------+-----------------+----------+-----------+------+
+5 rows in set (0.00 sec)
+---------------------------------------------------------------------------------------------------------------------------
+
+38)Display 3 employees with the highest salaries.
+
+select * from employee order by sal desc limit 5;
+
++-------+---------+--------+---------+-----------+----------+-----------+------+
+| empid | ename   | gender | dept    | job       | sal      | city      | age  |
++-------+---------+--------+---------+-----------+----------+-----------+------+
+|   109 | Vijay   | Male   | Finance | Manager   | 80000.00 | Chennai   |   40 |
+|   110 | Divya   | Female | IT      | Developer | 75000.00 | Bangalore |   31 |
+|   118 | Lavanya | Female | IT      | Developer | 72000.00 | Hyderabad |   30 |
+|   106 | Anjali  | Female | IT      | Developer | 70000.00 | Hyderabad |   29 |
+|   120 | Keerthi | Female | Sales   | Manager   | 69000.00 | Mumbai    |   34 |
++-------+---------+--------+---------+-----------+----------+-----------+------+
+-----------------------------------------------------------------------------------------------------------------------------
+
+39)Display 4 employees, skipping the first 10 employees, ordered by employee ID in ascending order.
+
+select * from employee order by ename limit 4 offset 10;
+
+mysql> select * from employee order by ename limit 4 offset 10;
++-------+-------+--------+---------+--------------+----------+-----------+------+
+| empid | ename | gender | dept    | job          | sal      | city      | age  |
++-------+-------+--------+---------+--------------+----------+-----------+------+
+|   114 | Neha  | Female | Finance | Accountant   | 58000.00 | Hyderabad |   29 |
+|   112 | Pooja | Female | HR      | HR Executive | 42000.00 | Delhi     |   26 |
+|   104 | Priya | Female | Finance | Accountant   | 60000.00 | Hyderabad |   30 |
+|   107 | Rahul | Male   | HR      | Manager      | 65000.00 | Delhi     |   35 |
++-------+-------+--------+---------+--------------+----------+-----------+------+
+4 rows in set (0.00 sec)
+--------------------------------------------------------------------------------------------------------------------------------------
+
+40)Display 5 employees with the lowest salaries, skipping the first 2 employees when ordered by salary in ascending order.
+
+select * from employee order by sal limit 5 offset 2;
+
++-------+---------+--------+-------+-----------------+----------+-----------+------+
+| empid | ename   | gender | dept  | job             | sal      | city      | age  |
++-------+---------+--------+-------+-----------------+----------+-----------+------+
+|   116 | Meena   | Female | Sales | Sales Executive | 39000.00 | Chennai   |   28 |
+|   102 | Sita    | Female | HR    | HR Executive    | 40000.00 | Chennai   |   28 |
+|   112 | Pooja   | Female | HR    | HR Executive    | 42000.00 | Delhi     |   26 |
+|   103 | Arjun   | Male   | IT    | Tester          | 45000.00 | Bangalore |   26 |
+|   115 | Karthik | Male   | IT    | Tester          | 48000.00 | Bangalore |   25 |
++-------+---------+--------+-------+-----------------+----------+-----------+------+
+5 rows in set (0.00 sec)
+---------------------------------------------------------------------------------------------------------------------------------
+
+41)Display each department's total salary and sort the result by total salary in descending order.
+
+select dept,sum(sal) as tsal from employee group by dept order by tsal desc;
+
++---------+-----------+
+| dept    | tsal      |
++---------+-----------+
+| IT      | 417000.00 |
+| Finance | 259000.00 |
+| Sales   | 249000.00 |
+| HR      | 214000.00 |
++---------+-----------+
+4 rows in set (0.00 sec)
+----------------------------------------------------------------------------------------------------------------------------------
+
+42)Display departments having more than 3 employees and sort them by employee count in descending order.
+
+select dept,count(*) as emp from employee group by dept having emp>3 order by emp desc;
+
++---------+-----+
+| dept    | emp |
++---------+-----+
+| IT      |   7 |
+| Sales   |   5 |
+| HR      |   4 |
+| Finance |   4 |
++---------+-----+
+4 rows in set (0.00 sec)
+--------------------------------------------------------------------------------------------------------------------------------
+
+43)Display each job role's average salary where the average salary is greater than 45000 and sort by average salary.
+
+select job,avg(sal) as asal from employee group by job having asal>45000 order by asal;
+
++------------+--------------+
+| job        | asal         |
++------------+--------------+
+| Tester     | 46500.000000 |
+| Accountant | 59666.666667 |
+| Developer  | 64800.000000 |
+| Manager    | 69800.000000 |
++------------+--------------+
+4 rows in set (0.00 sec)
+------------------------------------------------------------------------------------------------------------------------------------
+
+44)Display cities having more than 2 employees and sort by city name.
+
+select city,count(*) as emp from employee group by city having emp>2 order by city;
+
++-----------+-----+
+| city      | emp |
++-----------+-----+
+| Bangalore |   3 |
+| Chennai   |   3 |
+| Delhi     |   3 |
+| Hyderabad |   7 |
+| Mumbai    |   4 |
++-----------+-----+
+5 rows in set (0.00 sec)
+--------------------------------------------------------------------------------------------------------------------------------
+
+45)Display departments and their maximum salary where the maximum salary is greater than 60000 and sort by maximum salary.
+
+select dept,max(sal) as msal from employee group by dept having msal>60000 order by msal desc;
+
++---------+----------+
+| dept    | msal     |
++---------+----------+
+| Finance | 80000.00 |
+| IT      | 75000.00 |
+| Sales   | 69000.00 |
+| HR      | 67000.00 |
++---------+----------+
+4 rows in set (0.00 sec)
+-----------------------------------------------------------------------------------------------------------------------------------------
+
+46)Display genders and total salary where the total salary is greater than 100000 and sort by total salary.
+
+select gender,sum(sal) as tsal from employee group by gender having tsal>100000 order by tsal desc;
+
++--------+-----------+
+| gender | tsal      |
++--------+-----------+
+| Male   | 576000.00 |
+| Female | 563000.00 |
++--------+-----------+
+2 rows in set (0.00 sec)
+----------------------------------------------------------------------------------------------------------------------------
+
+47)Display departments and employee count where the count is at least 4 and sort alphabetically by department.
+
+select dept,count(*) as emp from employee group by dept order by dept limit 4;
+
++---------+-----+
+| dept    | emp |
++---------+-----+
+| Finance |   4 |
+| HR      |   4 |
+| IT      |   7 |
+| Sales   |   5 |
++---------+-----+
+4 rows in set (0.00 sec)
+----------------------------------------------------------------------------------------------------------------------------------
+
+48)Display department-wise average salary and sort first by department, then by average salary in descending order.
+
+select dept,avg(sal) as asal from employee group by dept order by dept,asal desc;
+
++---------+--------------+
+| dept    | asal         |
++---------+--------------+
+| Finance | 64750.000000 |
+| HR      | 53500.000000 |
+| IT      | 59571.428571 |
+| Sales   | 49800.000000 |
++---------+--------------+
+4 rows in set (0.00 sec)
+-------------------------------------------------------------------------------------------------------------------------
+
+49)Display job-wise minimum salary where the minimum salary is greater than 25000 and sort by minimum salary.
+
+select job,min(sal) as sal from employee group by job having sal>25000 order by sal;
+
++-----------------+----------+
+| job             | sal      |
++-----------------+----------+
+| Sales Executive | 35000.00 |
+| HR Executive    | 40000.00 |
+| Tester          | 45000.00 |
+| Developer       | 52000.00 |
+| Accountant      | 58000.00 |
+| Manager         | 65000.00 |
++-----------------+----------+
+6 rows in set (0.01 sec)
+-----------------------------------------------------------------------------------------------------------------------------
+
+50)Display city-wise employee count where the count is greater than 1 and sort by employee count in descending order.
+
+select city,count(*) as emp from employee group by city having emp>1 order by emp desc;
+
++-----------+-----+
+| city      | emp |
++-----------+-----+
+| Hyderabad |   7 |
+| Mumbai    |   4 |
+| Chennai   |   3 |
+| Bangalore |   3 |
+| Delhi     |   3 |
++-----------+-----+
+5 rows in set (0.00 sec)
+------------------------------------------------------------------------------------------------------------------------
+
+Question 2
+Find the second and third highest-paid job groups among employees working in Hyderabad,
+Chennai, or Bangalore. Consider employees whose age is between 25 and 35. Display each
+job, employee count, and maximum salary, considering only groups with at least 2 employees.
+
+
+
+Question 3
+The HR manager wants to analyze gender-wise salary distribution across departments. Consider employees earning more than ₹35,000. Display the department, gender, total employees, and average salary for groups with an average salary above ₹45,000. Sort by department name and average salary, then skip the first 2 records and display the next 5 records.
+Question 4
+Identify cities where the total salary of employees working as Managers or Developers exceeds ₹100,000. Consider only employees aged above 25. Display the city, employee count, and total salary in descending order of total salary. Skip the first city and return the next 3 cities.
+Question 5
+Find departments with at least 2 employees whose salaries are between ₹40,000 and ₹75,000 and whose ages are below 35. Display the department, minimum salary, maximum salary, and average salary. Include only departments whose average salary is above ₹50,000, sort by average salary in descending order, and return the top 2 results after skipping the first result.
+
+1. Department-wise Salary Analysis
+The company wants to identify departments where the average employee salary is greater than ₹50,000. Consider only employees whose age is above 25. Display department name, total employees, and average salary. Sort by average salary in descending order and display the top 3 departments.
+2. City-wise Employee Analysis
+Management wants to find cities having more than 2 employees working in IT or Finance departments. Consider only employees earning more than ₹40,000. Display city, department, and employee count. Sort by employee count in descending order.
+3. Department-wise Maximum Salary
+Find departments where the maximum salary is greater than ₹65,000. Consider employees whose gender is Female or whose age is above 30. Display department name and maximum salary. Sort by maximum salary in descending order and skip the first department, displaying the next 3 departments.
+4. Job-wise Average Salary
+The HR team wants to identify job roles whose average salary is between ₹40,000 and ₹70,000. Consider only employees working in Hyderabad, Bangalore, or Chennai. Display job title, employee count, and average salary. Sort by average salary in ascending order.
+5. Gender-wise Department Analysis
+Find departments having more than 1 female employee. Consider only employees whose salary is greater than ₹35,000. Display department, gender, and employee count. Sort by employee count in descending order and display the first 5 records.
+6. City-wise Salary Report
+Management wants to find cities where the total salary expenditure is greater than ₹1,00,000. Consider employees who are not working in the Sales department and whose age is between 25 and 35. Display city, total salary, and employee count. Sort by total salary in descending order.
+7. Department and Gender Analysis
+Find department and gender combinations where the average salary is greater than ₹45,000. Consider employees whose names start with 'A', 'R', or 'S'. Display department, gender, average salary, and employee count. Sort by average salary in descending order, skip the first 2 records, and display the next 4 records.
+8. Job-wise Employee Count
+The company wants to identify job roles having at least 2 employees. Consider employees working in IT, HR, or Sales departments and earning more than ₹35,000. Display job title, employee count, and minimum salary. Sort by employee count in descending order.
+9. Department-wise Salary Expenditure
+Find departments whose total salary expenditure is greater than ₹1,50,000. Consider only employees living in Hyderabad or Mumbai and whose salary is above ₹35,000. Display department, total salary, and average salary. Sort by total salary in descending order, skip the first record, and display the next 3 records.
+10. Advanced Interview Scenario
+Management wants a report showing department-wise and city-wise employee details.
+Apply these conditions:
+1)Consider employees whose age is greater than 25.
+2)Include employees working in IT, Finance, or Sales.
+3)Consider only employees earning between ₹40,000 and ₹80,000.
+4)Group the records by department and city.
+5)Display only groups having more than 1 employee.
+6)Sort by average salary in descending order.
+7)Skip the first 2 records and display the next 5 records.
+8)Display department, city, employee count, average salary, and maximum salary.
